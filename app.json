@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "fazunspila-scaffold",
-    "slug": "fazunspila-scaffold",
+    "name": "FazUnsPila",
+    "slug": "faz-uns-pila",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
