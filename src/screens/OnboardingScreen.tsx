@@ -15,14 +15,14 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
 const options: { role: Role; title: string; subtitle: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   {
     role: 'trabalhador',
-    title: 'Quero trabalhar',
-    subtitle: 'Encontrar serviços e fazer uma renda extra',
+    title: 'Fazer uns pila',
+    subtitle: 'Pegar trampo perto de casa e receber na mão',
     icon: 'briefcase',
   },
   {
     role: 'cliente',
-    title: 'Preciso de um serviço',
-    subtitle: 'Publicar um trampo e contratar alguém',
+    title: 'Contratar alguém',
+    subtitle: 'Publicar um trampo e escolher quem faz',
     icon: 'megaphone',
   },
 ];
@@ -39,14 +39,14 @@ export default function OnboardingScreen({ navigation }: Props) {
         </View>
 
         <View style={styles.hero}>
-          <Text style={styles.title}>Bora fazer{'\n'}uns pila? 💸</Text>
+          <Text style={styles.title}>Trampo rápido,{'\n'}pila na mão.</Text>
           <Text style={styles.subtitle}>
-            O app que conecta quem precisa de um serviço rápido a quem quer uma renda extra. Simples,
-            perto de você e na conversa.
+            Montagem, faxina, mudança, jardim. Quem precisa publica, quem faz combina no chat. Sem
+            burocracia.
           </Text>
         </View>
 
-        <Text style={styles.question}>Como você quer começar?</Text>
+        <Text style={styles.question}>De que lado tu chega?</Text>
 
         <View style={{ gap: spacing.md }}>
           {options.map((opt) => {

@@ -20,7 +20,7 @@ export const currentUser: User = {
   rating: 4.9,
   reviews: 38,
   city: 'Porto Alegre, RS',
-  bio: 'Faço de tudo um pouco. Pontual, organizado e mão na massa. Bora resolver!',
+  bio: 'Monto móvel, pinto parede, arrumo o que aparecer. Pontual e direto.',
   skills: ['Montagem de móveis', 'Pequenos reparos', 'Pintura', 'Elétrica básica'],
   jobsDone: 42,
   verified: true,

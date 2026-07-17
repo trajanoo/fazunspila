@@ -71,14 +71,13 @@ export default function PublishScreen() {
           <View style={styles.successIcon}>
             <Ionicons name="checkmark" size={48} color={colors.white} />
           </View>
-          <Text style={styles.successTitle}>Serviço publicado! 🎉</Text>
+          <Text style={styles.successTitle}>Tá no ar.</Text>
           <Text style={styles.successText}>
-            Seu serviço já está no ar. Agora é só aguardar as propostas chegarem no chat.
+            Teu trampo já aparece pra quem tá por perto. As propostas chegam no chat.
           </Text>
           <View style={{ height: spacing.xl }} />
           <Button
-            title="Ver no início"
-            icon="home"
+            title="Ver no feed"
             onPress={() => {
               reset();
               navigation.navigate('Tabs', { screen: 'Inicio' });
@@ -101,10 +100,10 @@ export default function PublishScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.heading}>Publicar serviço</Text>
-          <Text style={styles.sub}>Descreva o que você precisa. Quanto mais detalhes, melhor!</Text>
+          <Text style={styles.heading}>Publicar trampo</Text>
+          <Text style={styles.sub}>Diz o que precisa ser feito, quanto paga e pra quando.</Text>
 
-          <Text style={styles.label}>Título do serviço</Text>
+          <Text style={styles.label}>Título</Text>
           <TextInput
             style={styles.input}
             placeholder="Ex: Montar uma estante"
@@ -201,8 +200,8 @@ export default function PublishScreen() {
           </View>
 
           <View style={{ height: spacing.xl }} />
-          <Button title="Publicar serviço" icon="rocket" onPress={handlePublish} disabled={!valid} />
-          {!valid && <Text style={styles.hint}>Preencha todos os campos para publicar.</Text>}
+          <Button title="Publicar" onPress={handlePublish} disabled={!valid} />
+          {!valid && <Text style={styles.hint}>Falta preencher alguma coisa aí em cima.</Text>}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

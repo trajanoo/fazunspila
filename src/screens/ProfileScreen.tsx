@@ -36,7 +36,7 @@ const menu: { icon: keyof typeof Ionicons.glyphMap; label: string; badge?: strin
 
 export default function ProfileScreen() {
   const navigation = useNavigation<Nav>();
-  const { user, role, setRole, toggleSkill } = useApp();
+  const { user, role, setRole, toggleSkill, signOut } = useApp();
   const skills = user.skills ?? [];
 
   return (
@@ -85,7 +85,7 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Estou usando como</Text>
+        <Text style={styles.sectionTitle}>Usando como</Text>
         <View style={styles.roleSwitch}>
           {(['trabalhador', 'cliente'] as const).map((r) => (
             <Pressable
@@ -106,8 +106,8 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.sectionHead}>
-          <Text style={styles.sectionTitle}>Minhas habilidades</Text>
-          <Text style={styles.sectionHint}>toque para ativar</Text>
+          <Text style={styles.sectionTitle}>O que eu faço</Text>
+          <Text style={styles.sectionHint}>toca pra marcar</Text>
         </View>
         <View style={styles.skillsWrap}>
           {suggestedSkills.map((skill) => {
@@ -147,7 +147,13 @@ export default function ProfileScreen() {
           ))}
         </View>
 
-        <Pressable style={styles.logout} onPress={() => navigation.replace('Onboarding')}>
+        <Pressable
+          style={styles.logout}
+          onPress={() => {
+            signOut();
+            navigation.replace('Login');
+          }}
+        >
           <Ionicons name="log-out-outline" size={20} color={colors.danger} />
           <Text style={styles.logoutText}>Sair da conta</Text>
         </Pressable>

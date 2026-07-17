@@ -16,7 +16,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 export default function HomeScreen() {
   const navigation = useNavigation<Nav>();
-  const { user, services, role } = useApp();
+  const { user, services } = useApp();
   const [activeCat, setActiveCat] = useState('all');
   const [query, setQuery] = useState('');
 
@@ -31,8 +31,6 @@ export default function HomeScreen() {
     });
   }, [services, activeCat, query]);
 
-  const firstName = user.name.split(' ')[0];
-
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <FlatList
@@ -44,12 +42,11 @@ export default function HomeScreen() {
           <View>
             <View style={styles.header}>
               <View>
-                <Text style={styles.hello}>Olá, {firstName} 👋</Text>
-                <View style={styles.locationRow}>
-                  <Ionicons name="location" size={14} color={colors.primary} />
-                  <Text style={styles.location}>{user.city}</Text>
-                  <Ionicons name="chevron-down" size={14} color={colors.textMuted} />
-                </View>
+                <Text style={styles.hello}>Trampos perto de</Text>
+                <Pressable style={styles.locationRow}>
+                  <Text style={styles.location}>{user.city.split(',')[0]}</Text>
+                  <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
+                </Pressable>
               </View>
               <Pressable style={styles.bell}>
                 <Ionicons name="notifications-outline" size={22} color={colors.text} />
@@ -60,7 +57,7 @@ export default function HomeScreen() {
             <View style={styles.searchBar}>
               <Ionicons name="search" size={20} color={colors.textMuted} />
               <TextInput
-                placeholder="Buscar serviços perto de você"
+                placeholder="Busca por trampo ou bairro"
                 placeholderTextColor={colors.textFaint}
                 style={styles.searchInput}
                 value={query}
@@ -68,31 +65,12 @@ export default function HomeScreen() {
               />
             </View>
 
-            <View style={styles.banner}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.bannerTitle}>
-                  {role === 'trabalhador' ? 'Bora fazer uns pila hoje?' : 'Precisa de uma mãozinha?'}
-                </Text>
-                <Text style={styles.bannerText}>
-                  {role === 'trabalhador'
-                    ? `${services.length} oportunidades abertas perto de você`
-                    : 'Publique seu serviço e receba propostas rapidinho'}
-                </Text>
-              </View>
-              <View style={styles.bannerIcon}>
-                <Ionicons name="trending-up" size={28} color={colors.white} />
-              </View>
-            </View>
-
-            <View style={styles.sectionRow}>
-              <Text style={styles.sectionTitle}>Categorias</Text>
-            </View>
             <FlatList
               data={categories}
               horizontal
               keyExtractor={(c) => c.id}
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingVertical: spacing.xs }}
+              contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: spacing.xs }}
               renderItem={({ item }) => (
                 <CategoryChip
                   category={item}
@@ -104,9 +82,11 @@ export default function HomeScreen() {
 
             <View style={styles.sectionRow}>
               <Text style={styles.sectionTitle}>
-                {activeCat === 'all' ? 'Perto de você' : categories.find((c) => c.id === activeCat)?.label}
+                {activeCat === 'all' ? 'Abertos agora' : categories.find((c) => c.id === activeCat)?.label}
               </Text>
-              <Text style={styles.count}>{filtered.length} serviços</Text>
+              <Text style={styles.count}>
+                {filtered.length === 1 ? '1 trampo' : `${filtered.length} trampos`}
+              </Text>
             </View>
           </View>
         }
@@ -118,8 +98,8 @@ export default function HomeScreen() {
         )}
         ListEmptyComponent={
           <EmptyState
-            title="Nenhum serviço encontrado"
-            subtitle="Tente outra categoria ou ajuste a busca."
+            title="Nada por aqui"
+            subtitle="Muda a categoria ou busca outra coisa."
           />
         }
       />
@@ -138,12 +118,15 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   hello: {
+    fontSize: font.size.sm,
+    color: colors.textMuted,
+  },
+  locationRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
+  location: {
     fontSize: font.size.xl,
     fontWeight: font.weight.heavy,
     color: colors.text,
   },
-  locationRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 2 },
-  location: { fontSize: font.size.sm, color: colors.textMuted },
   bell: {
     width: 44,
     height: 44,
@@ -175,29 +158,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   searchInput: { flex: 1, fontSize: font.size.md, color: colors.text },
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.primaryDark,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    marginTop: spacing.lg,
-  },
-  bannerTitle: {
-    fontSize: font.size.lg,
-    fontWeight: font.weight.heavy,
-    color: colors.white,
-    marginBottom: 4,
-  },
-  bannerText: { fontSize: font.size.sm, color: 'rgba(255,255,255,0.85)' },
-  bannerIcon: {
-    width: 54,
-    height: 54,
-    borderRadius: radius.md,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   sectionRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

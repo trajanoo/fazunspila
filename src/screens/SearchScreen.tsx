@@ -54,11 +54,11 @@ export default function SearchScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.head}>
-        <Text style={styles.heading}>Buscar serviços</Text>
+        <Text style={styles.heading}>Buscar</Text>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color={colors.textMuted} />
           <TextInput
-            placeholder="O que você procura?"
+            placeholder="Trampo, categoria, bairro..."
             placeholderTextColor={colors.textFaint}
             style={styles.searchInput}
             value={query}
@@ -134,14 +134,16 @@ export default function SearchScreen() {
             <Pressable style={styles.switchRow} onPress={() => setUrgentOnly((v) => !v)}>
               <View style={styles.switchLabel}>
                 <Ionicons name="flame" size={18} color={colors.accent} />
-                <Text style={styles.switchText}>Apenas urgentes</Text>
+                <Text style={styles.switchText}>Só urgentes</Text>
               </View>
               <View style={[styles.switch, urgentOnly && styles.switchOn]}>
                 <View style={[styles.knob, urgentOnly && styles.knobOn]} />
               </View>
             </Pressable>
 
-            <Text style={styles.results}>{results.length} resultado(s)</Text>
+            <Text style={styles.results}>
+              {results.length === 1 ? '1 trampo encontrado' : `${results.length} trampos encontrados`}
+            </Text>
           </View>
         }
         renderItem={({ item }) => (
@@ -152,8 +154,8 @@ export default function SearchScreen() {
         )}
         ListEmptyComponent={
           <EmptyState
-            title="Nada por aqui"
-            subtitle="Não encontramos serviços com esses filtros. Tente afrouxar um pouco."
+            title="Nada com esses filtros"
+            subtitle="Afrouxa o valor ou tira o filtro de urgente."
           />
         }
       />

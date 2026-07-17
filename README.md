@@ -1,4 +1,4 @@
-# FazUnsPila 💸🔨
+# FazUnsPila
 
 App de freelance que conecta quem precisa de **serviços simples e rápidos** a quem busca uma **renda extra**.
 Front-end em **React Native (Expo + TypeScript)** com dados mockados.
@@ -48,7 +48,7 @@ src/
 
 ## Notas
 
-- **Sem back-end**: tudo roda em memória via `AppContext`. Publicar um serviço o adiciona
-  ao feed; enviar mensagem atualiza a conversa — tudo em estado local.
+- **Back-end de autenticação** em `server/` (Express + bcrypt, porta 3333): `npm run server`.
+  Login e cadastro passam por ele; o restante (feed, chat, publicação) roda em memória via `AppContext`.
 - Avatares usam `i.pravatar.cc` (requer internet para carregar as imagens).
 - Pronto para plugar uma API real: basta trocar as funções do `AppContext` por chamadas HTTP.
